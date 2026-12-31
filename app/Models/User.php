@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Override;
@@ -47,5 +48,13 @@ class User extends Authenticatable implements JWTSubject
     {
         return $this->belongsToMany(Media::class, 'media_user')
             ->withTimestamps();
+    }
+
+    /**
+     * Daftar usulan media yang pernah dikirimkan oleh pengguna.
+     */
+    public function mediaProposals(): HasMany
+    {
+        return $this->hasMany(MediaProposal::class);
     }
 }

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\MediaController;
+use App\Http\Controllers\Api\ProposalController;
 use App\Http\Controllers\Api\UserCollectionController;
 use App\Http\Controllers\Api\UserController;
 use App\Models\User;
@@ -33,6 +34,12 @@ Route::middleware(['auth:api', 'throttle:60,1'])->group(function () {
         Route::get('/', [UserCollectionController::class, 'index']);
         Route::post('/', [UserCollectionController::class, 'store']);
         Route::delete('/{media}', [UserCollectionController::class, 'destroy']);
+    });
+
+    Route::prefix('proposals')->group(function () {
+        Route::get('/', [ProposalController::class, 'index']);
+        Route::post('/', [ProposalController::class, 'store']);
+        Route::delete('/{proposal}', [ProposalController::class, 'destroy']);
     });
 
 
